@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live CV Builder Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>Live CV Builder Pro</h1>
+        <div class="action-bar">
+            <span id="storageStatus" class="storage-status"></span>
+            <button class="btn btn-success" id="printCvBtn">Download PDF / Print</button>
+            <button class="btn btn-danger" id="clearDataBtn">Reset All Data</button>
+        </div>
+    </header>
+
+    <!-- Draggable Workspace Component Grid Splitter -->
+    <div class="workspace-container">
+        
+        <!-- Left Side Panel: Continuous Data Input Layout Form -->
+        <section class="form-panel">
+            <h2>Data Input Panel</h2>
+            <form id="cvForm" onsubmit="event.preventDefault();">
+                
+                <!-- Dynamic Theme Selection Dropdown -->
+                <div class="form-group">
+                    <label for="themeSelect">Visual Presentation Theme</label>
+                    <select id="themeSelect">
+                        <option value="theme-minimalist">Elegant Minimalist (Default)</option>
+                        <option value="theme-creative">Modern Creative</option>
+                        <option value="theme-dark">Executive Dark Mode</option>
+                        <option value="theme-teal">Modern Teal (Startup style)</option>
+                        <option value="theme-editorial">Warm Editorial (Academic serif)</option>
+                    </select>
+                </div>
+
+                <!-- Profile Photo Input File Field -->
+                <div class="form-group">
+                    <label for="profilePhotoInput">Profile Picture Upload</label>
+                    <input type="file" id="profilePhotoInput" accept="image/*">
+                </div>
+
+                <!-- Basic Core Metadata Info Row -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactInfo">Contact Details</label>
+                        <input type="text" id="contactInfo" placeholder="email@domain.com | (555) 019-2834">
+                    </div>
+                </div>
+
+                <!-- Summary Field with Word Verification Engine -->
+                <div class="form-group">
+                    <label for="summary">Executive Summary</label>
+                    <textarea id="summary" placeholder="Write a summary strategy profile statement..."></textarea>
+                    <div class="input-helper">Word Count: <span id="wordCountLabel">0</span> / 100 words max</div>
+                </div>
+
+                <!-- Repeatable Work History Portfolio Array Manager -->
+                <div class="form-group">
+                    <div class="field-header-row">
+                        <label>Work History Portfolio</label>
+                        <button type="button" class="btn-inline-add" id="addJobInputBtn">+ Add Job</button>
+                    </div>
+                    <div id="formJobListContainer" class="dynamic-input-list"></div>
+                </div>
+
+                <!-- Repeatable Projects Portfolio Array Manager -->
+                <div class="form-group">
+                    <div class="field-header-row">
+                        <label>Projects Portfolio</label>
+                        <button type="button" class="btn-inline-add" id="addProjectInputBtn">+ Add Project</button>
+                    </div>
+                    <div id="formProjectListContainer" class="dynamic-input-list"></div>
+                </div>
+
+                <!-- Academic Education Details -->
+                <div class="form-group">
+                    <label for="education">Education Track</label>
+                    <textarea id="education" placeholder="Degree Program Name - Institution (Graduation Year)"></textarea>
+                </div>
+
+                <!-- Specialized Key Skills Competencies Target -->
+                <div class="form-group">
+                    <label for="skills">Specialized Skills (Separated by Commas)</label>
+                    <input type="text" id="skills" placeholder="e.g. Next.js, Cloud Architectures, Systems Automation">
+                </div>
+            </form>
+        </section>
+
+        <!-- Right Side Panel: Live Document Preview Presentation Canvas Canvas Paper -->
+        <section class="preview-panel">
+            <article class="cv-paper theme-minimalist" id="cvWrapper">
+                <header class="cv-header-block">
+                    <!-- Upgraded Adaptive Circle Frame Image Render node -->
+                    <img id="cvProfilePhoto" class="cv-photo-preview" src="" alt="Profile Photo" style="display: none;">
+                    <div class="cv-header-text">
+                        <h2 id="cvName">Your Full Name</h2>
+                        <p id="cvContact">Contact Info Wrapper Address | Telephone Number</p>
+                    </div>
+                </header>
+                
+                <div class="cv-body-layout">
+                    <section class="cv-section">
+                        <h3>Executive Summary</h3>
+                        <p id="cvSummary">A compelling executive summary statement highlighting your core value propositions and career target metrics...</p>
+                    </section>
+
+                    <section class="cv-section">
+                        <h3>Professional Experience</h3>
+                        <div id="cvExperienceContainer" class="cv-render-list">
+                            <p class="placeholder-text">Detailed breakdown of career assignments, execution roles, and objective company milestones.</p>
+                        </div>
+                    </section>
+
+                    <section class="cv-section">
+                        <h3>Featured Projects</h3>
+                        <div id="cvProjectsContainer" class="cv-render-list">
+                            <p class="placeholder-text">Detailed breakdown of personal or source application modules...</p>
+                        </div>
+                    </section>
+
+                    <section class="cv-section">
+                        <h3>Academic Background</h3>
+                        <p id="cvEducation">Institutional history, qualification scopes, certifications, and academic timelines.</p>
+                    </section>
+
+                    <section class="cv-section">
+                        <h3>Skills & Competencies</h3>
+                        <div id="cvSkillsContainer" class="skills-chips-wrapper">
+                            <p class="placeholder-text" style="width: 100%;">Skills will transform into modern visual tag chips here.</p>
+                        </div>
+                    </section>
+                </div>
+            </article>
+        </section>
+    </div>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
